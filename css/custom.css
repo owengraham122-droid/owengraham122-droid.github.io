@@ -1,0 +1,138 @@
+/* Owen Graham | IS 201 Final Project
+   Custom CSS 1: overrides layered on top of the Start Bootstrap "Personal" theme.
+   Swaps the theme's blue/pink palette for a navy-to-alpine-blue palette. */
+
+:root {
+    --og-navy: #1f3a5f;
+    --og-blue: #2f6fb3;
+    --og-sky: #e8f0f8;
+    --bs-primary: #1f3a5f;
+    --bs-primary-rgb: 31, 58, 95;
+    --bs-secondary: #2f6fb3;
+    --bs-secondary-rgb: 47, 111, 179;
+    --bs-link-color: #2f6fb3;
+    --bs-link-hover-color: #1f3a5f;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    color: #26323f;
+}
+
+.bg-gradient-primary-to-secondary {
+    background: var(--og-navy);
+    background: linear-gradient(135deg, var(--og-navy) 0%, var(--og-blue) 100%);
+}
+
+.text-gradient {
+    background: -webkit-linear-gradient(315deg, var(--og-navy) 0%, var(--og-blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--og-navy);
+    --bs-btn-border-color: var(--og-navy);
+    --bs-btn-hover-bg: #172c48;
+    --bs-btn-hover-border-color: #172c48;
+    --bs-btn-active-bg: #172c48;
+    --bs-btn-active-border-color: #172c48;
+}
+
+/* Rectangular headshot framed by an offset gradient block
+   (replaces the theme's transparent-PNG profile style) */
+.headshot-frame {
+    position: relative;
+    width: min(22rem, 80vw);
+    margin: 2rem auto 0;
+}
+
+.headshot-frame::before {
+    content: "";
+    position: absolute;
+    inset: 1.25rem -1.25rem -1.25rem 1.25rem;
+    border-radius: 1.5rem;
+    background: linear-gradient(135deg, var(--og-navy) 0%, var(--og-blue) 100%);
+    z-index: 0;
+}
+
+.headshot-frame img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 1.5rem;
+    box-shadow: 0 1rem 2rem rgba(31, 58, 95, 0.25);
+}
+
+/* Quick-stat tiles on the home page */
+.stat-tile {
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 1.5rem 1rem;
+    height: 100%;
+    box-shadow: 0 0.25rem 1rem rgba(31, 58, 95, 0.08);
+}
+
+.stat-tile .stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--og-navy);
+    line-height: 1.1;
+}
+
+.stat-tile .stat-label {
+    font-size: 0.85rem;
+    color: #5b6775;
+}
+
+/* Résumé bullet lists inside cards */
+.resume-points {
+    margin-bottom: 0;
+    padding-left: 1.1rem;
+}
+
+.resume-points li {
+    margin-bottom: 0.4rem;
+}
+
+.skill-pill {
+    display: inline-block;
+    background: var(--og-sky);
+    color: var(--og-navy);
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    margin: 0 0.35rem 0.5rem 0;
+}
+
+/* Project card images */
+.project-img {
+    width: 300px;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+}
+
+@media (max-width: 767.98px) {
+    .project-card-row {
+        flex-direction: column-reverse;
+    }
+    .project-img {
+        width: 100%;
+        min-height: 220px;
+        max-height: 260px;
+    }
+}
+
+.navbar-brand .fw-bolder {
+    letter-spacing: 0.02em;
+}
+
+footer a {
+    text-decoration: none;
+}
